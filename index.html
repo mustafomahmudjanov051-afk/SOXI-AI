@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOXI AI — Aqlli Suhbatdosh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+<style>
+:root{--bg:#090d18;--panel:#101727;--panel2:#151f32;--line:#26334a;--text:#eef3ff;--muted:#9ba9c1;--red:#ff2a4b;--blue:#3478f6;--grad:linear-gradient(120deg,#ff2a4b,#3478f6)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}.app{height:100vh;min-height:600px;display:flex;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,#172341 0,transparent 42%),var(--bg)}
+.sidebar{width:270px;flex:none;background:#0c1322;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px;z-index:10}.sidebar-top,.brand,.header-left,.header-right,.chat-header,.composer,.composer-wrap,.modal-header,.modal-footer{display:flex;align-items:center}.sidebar-top{justify-content:space-between;margin-bottom:26px}.brand{gap:11px}.brand-logo svg{width:42px;height:42px}.brand-info{display:grid;gap:3px}.brand-name{font-size:19px;font-weight:800;letter-spacing:.4px}.accent-red{color:#ff526c}.brand-tag,.sidebar-section-label,.composer-hint,.eyebrow{font-size:11px;color:var(--muted)}.close-sidebar-btn,.menu-btn{display:none;background:transparent;border:0;font-size:20px}.new-chat-btn,.settings-btn,.header-pill,.control-btn,.btn-primary,.btn-secondary{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px 14px}.new-chat-btn{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--grad);border:0;font-weight:700;margin-bottom:26px}.sidebar-section-label{font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 8px 12px}.chat-list{overflow:auto;flex:1}.chat-item{padding:11px 12px;border-radius:10px;color:#cbd5e8;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-item:hover,.chat-item.active{background:#1b2940}.sidebar-footer{display:grid;gap:12px}.mode-indicator{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;padding:10px}.status-dot{width:8px;height:8px;border-radius:50%;background:#37d996;box-shadow:0 0 12px #37d996}.settings-btn{display:flex;gap:10px;justify-content:center;background:transparent}
+.chat-main{min-width:0;flex:1;display:flex;flex-direction:column}.chat-header{height:70px;flex:none;border-bottom:1px solid var(--line);padding:0 25px;justify-content:space-between;background:#0c1322cc}.header-left,.header-right{gap:10px}.model-picker select,.field input,.field select,.field textarea,.alisa-input input{background:#111b2d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.header-pill{padding:9px 12px;font-size:12px}.header-pill.danger{color:#ff8192}.feature-tabs{display:flex;gap:8px;padding:14px 24px 0;overflow:auto}.tab-btn{white-space:nowrap;background:transparent;border:1px solid transparent;color:var(--muted);padding:10px 14px;border-radius:11px}.tab-btn.active{background:#19263d;border-color:#30415f;color:white}.tab-content{display:none!important}.tab-content.active{display:block!important}.chat-scroll{flex:1;overflow:auto;padding:28px 24px}.welcome-screen{max-width:850px;margin:35px auto;text-align:center}.welcome-orb{width:90px;height:90px;border-radius:28px;background:var(--grad);margin:0 auto 25px;display:grid;place-items:center;position:relative;box-shadow:0 0 55px #3478f655;transform:rotate(-8deg)}.orb-core{font-size:38px;font-weight:800}.orb-ring{position:absolute;inset:-9px;border:1px solid #537be8;border-radius:32px;animation:pulse 3s infinite}.welcome-screen h1{font-size:34px;margin:0 0 12px}.grad-text{background:var(--grad);background-clip:text;color:transparent}.welcome-sub{max-width:600px;margin:0 auto;color:var(--muted);line-height:1.7}.prompts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:32px auto;max-width:700px}.prompt-card{text-align:left;background:#111b2d;border:1px solid var(--line);border-radius:15px;padding:18px;display:grid;gap:8px}.prompt-card:hover{border-color:#4777db;transform:translateY(-2px)}.prompt-card strong{font-size:14px}.prompt-card>span:last-child{font-size:12px;color:var(--muted)}.prompt-badge{font:600 10px 'JetBrains Mono',monospace;letter-spacing:1px}.prompt-badge.blue{color:#69a0ff}.prompt-badge.red{color:#ff7187}.messages-container{max-width:850px;margin:0 auto}.message{display:flex;gap:13px;margin:18px 0;align-items:flex-start}.message-content{min-width:0;max-width:100%;padding:14px 17px;border:1px solid var(--line);border-radius:15px;background:#121d30;line-height:1.65;overflow-wrap:anywhere}.message.user{justify-content:flex-end}.message.user .message-content{background:#1c3152;border-color:#31558a}.message-content pre{white-space:pre-wrap;overflow:auto;background:#080d17;padding:14px;border-radius:9px}.message-content code{font-family:'JetBrains Mono',monospace;font-size:13px}.code-block{margin:12px 0;border:1px solid #2c3c57;border-radius:10px;overflow:hidden}.code-header{display:flex;justify-content:space-between;padding:8px 12px;background:#1c2940;color:#9eb2d4;font-size:11px}.copy-code-btn{background:none;border:0;color:#8bb4ff}.code-block pre{margin:0;border-radius:0!important}
+.composer-wrap{padding:12px 24px 16px;display:block;max-width:950px;width:100%;margin:0 auto}.composer{gap:9px;padding:10px;background:#111b2d;border:1px solid #2b3b57;border-radius:17px;box-shadow:0 12px 35px #0004}.composer textarea{flex:1;resize:none;min-height:42px;max-height:180px;background:transparent;border:0;outline:0;color:var(--text);padding:10px}.attach-btn,.voice-btn,.send-btn,.stop-btn{border:0;background:#1d2b43;border-radius:11px;padding:10px 13px}.send-btn,.btn-primary{background:var(--grad);border:0}.voice-btn.listening{background:#9f2540}.composer-hint{text-align:center;margin:10px 0 0}.attached-file{padding:7px 12px;color:#a9c5ff;font-size:12px}.attached-file button{background:none;border:0;color:white}
+.modal-backdrop{position:fixed;inset:0;background:#020611c9;display:grid;place-items:center;z-index:30;padding:20px}.modal-card{width:min(560px,100%);background:#111b2d;border:1px solid #33445f;border-radius:18px;box-shadow:0 25px 90px #0009}.modal-header,.modal-footer{justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.modal-header h2{margin:6px 0 0}.close-modal-btn{background:none;border:0;font-size:22px}.modal-body{padding:20px 22px;display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font-size:12px;color:#aebbd1}.field input,.field select,.field textarea{width:100%}.modal-footer{border-top:1px solid var(--line);border-bottom:0;gap:10px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#233653;border:1px solid #45648d;padding:12px 18px;border-radius:12px;z-index:50;font-size:13px}
+.draw-container,.music-container,.threed-container,.alisa-container{max-width:900px;margin:10px auto;background:#111b2d;border:1px solid var(--line);border-radius:18px;padding:24px}.draw-container h2,.music-container h2,.threed-container h2,.alisa-container h2{margin-top:0}#drawCanvas{width:100%;height:420px;display:block;background:#f7f8fc;border-radius:12px;touch-action:none}.draw-controls,.music-controls,.threed-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}.control-btn{font-size:13px}.music-input{display:grid;gap:7px;font-size:12px;color:var(--muted)}.visualizer{height:120px;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:25px}.visualizer i{width:7px;height:18px;background:var(--grad);border-radius:8px}.three-d-view{height:420px;border-radius:12px;background:radial-gradient(circle,#203658,#080d18);overflow:hidden}.three-d-view canvas{width:100%;height:100%;display:block}.alisa-messages{height:330px;overflow:auto;background:#0b1321;border:1px solid var(--line);border-radius:12px;padding:14px;margin:15px 0}.alisa-bubble{padding:10px 13px;border-radius:12px;background:#1b2b45;margin:8px 0;max-width:85%;font-size:14px}.alisa-bubble.me{margin-left:auto;background:#243f69}.alisa-input{display:flex;gap:9px}.alisa-input input{flex:1;min-width:0}.tab-content:not(.active){display:none!important}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.35}}@media(max-width:760px){.sidebar{position:fixed;left:-290px;top:0;bottom:0;transition:left .25s}.sidebar.open{left:0}.sidebar-backdrop:not(.hidden){display:block;position:fixed;inset:0;background:#0009;z-index:9}.close-sidebar-btn{display:block}.menu-btn{display:block}.chat-header{padding:0 12px}.header-pill{font-size:0;padding:9px}.header-pill:first-letter{font-size:15px}.feature-tabs{padding-left:12px}.chat-scroll{padding:18px 12px}.composer-wrap{padding:10px 12px}.prompts-grid{grid-template-columns:1fr}.welcome-screen h1{font-size:27px}.welcome-screen{margin:15px auto}.model-picker select{max-width:180px;font-size:11px}.draw-container,.music-container,.threed-container,.alisa-container{padding:15px}.three-d-view,#drawCanvas{height:300px}}
+</style>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="soxiGrad" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#FF2A4B" />
+                  <stop offset="100%" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#soxiGrad)" />
+              <path
+                d="M20 8L23.2 16.8L32 20L23.2 23.2L20 32L16.8 23.2L8 20L16.8 16.8L20 8Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </div>
+          <div class="brand-info">
+            <span class="brand-name">SOXI <span class="accent-red">AI</span></span>
+            <span class="brand-tag">Qizil · Ko'k Intellekt</span>
+          </div>
+        </div>
+
+        <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Menyuni yopish">
+          ✕
+        </button>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="newChatBtn">
+        <span>＋</span>
+        <span>Yangi chat</span>
+      </button>
+
+      <div class="sidebar-section-label">Suhbatlar tarixi</div>
+      <nav class="chat-list" id="chatList" aria-label="Suhbatlar ro'yxati"></nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-indicator" id="engineStatusPill">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Lokal Soxi AI (Tayyor)</span>
+        </div>
+
+        <button type="button" class="settings-btn" id="openSettingsBtn">
+          <span>⚙</span>
+          <span>API va Sozlamalar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Top Bar -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="openSidebarBtn" aria-label="Menyuni ochish">
+            ☰
+          </button>
+
+          <div class="model-picker">
+            <select id="modelSelect" aria-label="Rejimni tanlash">
+              <option value="soxi-fast">SOXI 4.0 · Tezkor (Lokal)</option>
+              <option value="soxi-code">SOXI Kod · Dasturchi (Lokal)</option>
+              <option value="soxi-api">SOXI Pro · Tashqi API (OpenAI / Gemini)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="header-pill" id="exportChatBtn" title="Suhbatni yuklab olish">
+            ⤓ Eksport
+          </button>
+          <button type="button" class="header-pill danger" id="clearAllBtn" title="Barcha chatlarni tozalash">
+            🗑 Tozalash
+          </button>
+        </div>
+      </header>
+
+       <!-- Tabs for Features -->
+       <div class="feature-tabs">
+         <button type="button" class="tab-btn active" data-tab="chat" title="Suhbat">💬 Suhbat</button>
+         <button type="button" class="tab-btn" data-tab="draw" title="Rasm qilish">🎨 Rasm</button>
+         <button type="button" class="tab-btn" data-tab="music" title="Muzika qilish">🎵 Muzika</button>
+         <button type="button" class="tab-btn" data-tab="3d" title="3D model">🎯 3D</button>
+         <button type="button" class="tab-btn" data-tab="alisa" title="Alisa chat">🤖 Alisa</button>
+       </div>
+
+        <!-- Scrollable Conversation Area -->
+        <section class="chat-scroll tab-content active" id="chatScroll" data-content="chat">
+        <!-- Empty Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-orb">
+            <div class="orb-ring"></div>
+            <div class="orb-core">S</div>
+          </div>
+
+          <h1>Salom! Men <span class="grad-text">SOXI AI</span></h1>
+          <p class="welcome-sub">
+            Savol bering, kod yozdiring, matn yarating yoki g‘oyalar oling. Qizil va ko‘k energiyadagi shaxsiy yordamchingiz.
+          </p>
+
+          <div class="prompts-grid" id="starterPrompts">
+            <button
+              type="button"
+              class="prompt-card"
+              data-prompt="Menga zamonaviy HTML va CSS da tugma kodi yozib ber"
+            >
+              <span class="prompt-badge blue">KOD</span>
+              <strong>HTML/CSS tugma yaratish</strong>
+              <span>Zamonaviy gradient va animatsiyali tugma kodi</span>
+            </button>
+
+            <button
+              type="button"
+              class="prompt-card"
+              data-prompt="Startap uchun 5 ta kreativ g'oya va reja tuzib ber"
+            >
+              <span class="prompt-badge red">G‘OYA</span>
+              <strong>Startap g‘oyalari</strong>
+              <span>Biznes yo‘nalishi va amalga oshirish bosqichlari</span>
+            </button>
+
+            <button
+              type="button"
+              class="prompt-card"
+              data-prompt="Ingliz tilini tez o'rganish uchun 7 kunlik reja tuzib ber"
+            >
+              <span class="prompt-badge blue">TA’LIM</span>
+              <strong>7 kunlik o‘quv reja</strong>
+              <span>Kunlik mashqlar va samarali metodika</span>
+            </button>
+
+            <button
+              type="button"
+              class="prompt-card"
+              data-prompt="Hisobla: (145 * 12) + 840 / 4"
+            >
+              <span class="prompt-badge red">MANTIQ</span>
+              <strong>Tezkor hisob-kitob</strong>
+              <span>Matematik ifodalar va mantiqiy tahlil</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container hidden" id="messagesContainer"></div>
+       </section>
+
+        <!-- Drawing Tab -->
+        <section class="chat-scroll tab-content" id="drawTab" data-content="draw">
+         <div class="draw-container">
+           <h2>🎨 Rasm Qiluvchi</h2>
+           <canvas id="drawCanvas"></canvas>
+           <div class="draw-controls">
+             <input type="color" id="drawColor" value="#ff2a4b" title="Rang tanlang">
+             <input type="range" id="drawSize" min="1" max="30" value="5" title="Cho'nli o'lchami">
+             <button type="button" id="clearDrawBtn" class="control-btn">🗑 Tozalash</button>
+             <button type="button" id="downloadDrawBtn" class="control-btn">⬇ Yuklab olish</button>
+           </div>
+         </div>
+       </section>
+
+        <!-- Music Tab -->
+        <section class="chat-scroll tab-content" id="musicTab" data-content="music">
+         <div class="music-container">
+           <h2>🎵 Muzika Generator</h2>
+           <div class="music-controls">
+             <div class="music-input">
+               <label>Nota: </label>
+               <select id="noteSelect"><option>Do</option><option>Re</option><option>Mi</option><option>Fa</option><option>Sol</option><option>La</option><option>Si</option></select>
+             </div>
+             <div class="music-input">
+               <label>Oktava: </label>
+               <input type="range" id="octaveSelect" min="1" max="5" value="3">
+             </div>
+             <div class="music-input">
+               <label>Davomiylik: </label>
+               <input type="range" id="durationSelect" min="100" max="2000" value="500" step="100">
+             </div>
+             <button type="button" id="playNoteBtn" class="control-btn">▶ Chalar</button>
+           </div>
+           <div id="musicVisualizer" class="visualizer"></div>
+         </div>
+       </section>
+
+        <!-- 3D Tab -->
+        <section class="chat-scroll tab-content" id="threeDTab" data-content="3d">
+         <div class="threed-container">
+           <h2>🎯 3D Model</h2>
+           <div id="threeD" class="three-d-view"></div>
+           <div class="threed-controls">
+             <button type="button" id="rotateBtn" class="control-btn">🔄 Aylanish</button>
+             <button type="button" id="zoomInBtn" class="control-btn">🔍+ Yaqinroq</button>
+             <button type="button" id="zoomOutBtn" class="control-btn">🔍- Uzoqroq</button>
+           </div>
+         </div>
+       </section>
+
+        <!-- Alisa Tab -->
+        <section class="chat-scroll tab-content" id="alisaTab" data-content="alisa">
+         <div class="alisa-container">
+           <h2>🤖 Alisa Chat (Yandex uslubi)</h2>
+           <div id="alisaMessages" class="alisa-messages"></div>
+           <div class="alisa-input">
+             <input type="text" id="alisaPrompt" placeholder="Alisa ga xabar yozing..." />
+             <button type="button" id="alisaSendBtn" class="control-btn">Yuborish</button>
+           </div>
+         </div>
+       </section>
+
+       <!-- Bottom Input Composer -->
+      <footer class="composer-wrap">
+        <div class="attached-file hidden" id="attachedFilePill">
+          <span id="attachedFileName">fayl.txt</span>
+          <button type="button" id="removeAttachmentBtn" aria-label="Faylni olib tashlash">✕</button>
+        </div>
+
+        <form class="composer" id="composerForm">
+          <label class="attach-btn" for="fileInput" title="Matn yoki kod fayl biriktirish">
+            📎
+            <input type="file" id="fileInput" accept=".txt,.md,.js,.ts,.py,.html,.css,.json,.csv" hidden />
+          </label>
+
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="SOXI AI ga xabar yozing..."
+          ></textarea>
+
+          <button type="button" class="voice-btn" id="voiceBtn" title="Ovoz bilan yozish">
+            🎤
+          </button>
+
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Yuborish">
+            ↑
+          </button>
+          <button type="button" class="stop-btn hidden" id="stopBtn" aria-label="To'xtatish">
+            ■
+          </button>
+        </form>
+
+        <p class="composer-hint">
+          SOXI AI xato qilishi mumkin. Haqiqiy OpenAI yoki Gemini API ulash uchun <strong>API va Sozlamalar</strong> ga kiring.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">SOXI PRO SOZLAMALARI</span>
+          <h2 id="settingsTitle">AI Dvigatelini Ulash</h2>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label for="apiProviderSelect">Provayder</label>
+          <select id="apiProviderSelect">
+            <option value="local">Lokal Soxi AI (API kalitsiz)</option>
+            <option value="openai">OpenAI / Mos API (ChatGPT, Groq, OpenRouter)</option>
+            <option value="gemini">Google Gemini API</option>
+          </select>
+        </div>
+
+        <div id="externalApiFields" class="hidden">
+          <div class="field">
+            <label for="apiEndpointInput">API URL (Endpoint)</label>
+            <input
+              id="apiEndpointInput"
+              type="text"
+              placeholder="https://api.openai.com/v1/chat/completions"
+            />
+          </div>
+
+          <div class="field">
+            <label for="apiModelInput">Model nomi</label>
+            <input id="apiModelInput" type="text" placeholder="gpt-4o-mini" />
+          </div>
+
+          <div class="field">
+            <label for="apiKeyInput">API Kalit (faqat brauzeringizda saqlanadi)</label>
+            <input id="apiKeyInput" type="password" placeholder="sk-... yoki AIza..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="systemPromptInput">Tizim ko‘rsatmasi (System Prompt)</label>
+          <textarea
+            id="systemPromptInput"
+            rows="3"
+            placeholder="Sen Soxi AI — o'zbek tilida aniq, foydali va do'stona javob beradigan aqlli yordamchisan."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="resetSettingsBtn">Standartga qaytarish</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CHATS_KEY = 'soxi_ai_chats_v1';
+  const SETTINGS_KEY = 'soxi_ai_settings_v1';
+
+  const DEFAULT_SETTINGS = {
+    provider: 'local', // 'local' | 'openai' | 'gemini'
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    model: 'gpt-4o-mini',
+    apiKey: '',
+    systemPrompt:
+      "Sen SOXI AI — o'zbek tilida aniq, tushunarli, foydali va do'stona javob beradigan aqlli yordamchisan."
+  };
+
+  const state = {
+    chats: [],
+    activeChatId: null,
+    settings: { ...DEFAULT_SETTINGS },
+    attachment: null, // { name, content }
+    isGenerating: false,
+    abortController: null,
+    streamCancelled: false,
+    recognition: null,
+    toastTimer: null
+  };
+
+  const el = {
+    sidebar: document.getElementById('sidebar'),
+    sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+    openSidebarBtn: document.getElementById('openSidebarBtn'),
+    closeSidebarBtn: document.getElementById('closeSidebarBtn'),
+    newChatBtn: document.getElementById('newChatBtn'),
+    chatList: document.getElementById('chatList'),
+    engineStatusPill: document.getElementById('engineStatusPill'),
+    engineStatusText: document.getElementById('engineStatusText'),
+    openSettingsBtn: document.getElementById('openSettingsBtn'),
+    modelSelect: document.getElementById('modelSelect'),
+    exportChatBtn: document.getElementById('exportChatBtn'),
+    clearAllBtn: document.getElementById('clearAllBtn'),
+    chatScroll: document.getElementById('chatScroll'),
+    welcomeScreen: document.getElementById('welcomeScreen'),
+    starterPrompts: document.getElementById('starterPrompts'),
+    messagesContainer: document.getElementById('messagesContainer'),
+    attachedFilePill: document.getElementById('attachedFilePill'),
+    attachedFileName: document.getElementById('attachedFileName'),
+    removeAttachmentBtn: document.getElementById('removeAttachmentBtn'),
+    composerForm: document.getElementById('composerForm'),
+    fileInput: document.getElementById('fileInput'),
+    promptInput: document.getElementById('promptInput'),
+    voiceBtn: document.getElementById('voiceBtn'),
+    sendBtn: document.getElementById('sendBtn'),
+    stopBtn: document.getElementById('stopBtn'),
+    settingsModal: document.getElementById('settingsModal'),
+    closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+    apiProviderSelect: document.getElementById('apiProviderSelect'),
+    externalApiFields: document.getElementById('externalApiFields'),
+    apiEndpointInput: document.getElementById('apiEndpointInput'),
+    apiModelInput: document.getElementById('apiModelInput'),
+    apiKeyInput: document.getElementById('apiKeyInput'),
+    systemPromptInput: document.getElementById('systemPromptInput'),
+    resetSettingsBtn: document.getElementById('resetSettingsBtn'),
+    saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+    toast: document.getElementById('toast')
+  };
+
+  function showToast(message) {
+    el.toast.textContent = message;
+    el.toast.classList.remove('hidden');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 3200);
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Safe arithmetic expression parser (no eval)
+  function evaluateMathExpression(raw) {
+    const cleaned = raw.replace(/\s+/g, '');
+    if (!/^[0-9+\-*/().%^]+$/.test(cleaned) || !/[0-9]/.test(cleaned)) {
+      return null;
+    }
+
+    let pos = 0;
+
+    function parseExpr() {
+      let val = parseTerm();
+      while (pos < cleaned.length && (cleaned[pos] === '+' || cleaned[pos] === '-')) {
+        const op = cleaned[pos++];
+        const rhs = parseTerm();
+        val = op === '+' ? val + rhs : val - rhs;
+      }
+      return val;
+    }
+
+    function parseTerm() {
+      let val = parsePower();
+      while (pos < cleaned.length && (cleaned[pos] === '*' || cleaned[pos] === '/' || cleaned[pos] === '%')) {
+        const op = cleaned[pos++];
+        const rhs = parsePower();
+        if (op === '*') val *= rhs;
+        else if (op === '/') {
+          if (rhs === 0) throw new Error('Zero division');
+          val /= rhs;
+        } else {
+          val %= rhs;
+        }
+      }
+      return val;
+    }
+
+    function parsePower() {
+      let val = parseUnary();
+      if (pos < cleaned.length && cleaned[pos] === '^') {
+        pos++;
+        val = Math.pow(val, parsePower());
+      }
+      return val;
+    }
+
+    function parseUnary() {
+      if (cleaned[pos] === '-') {
+        pos++;
+        return -parseUnary();
+      }
+      if (cleaned[pos] === '+') {
+        pos++;
+        return parseUnary();
+      }
+      if (cleaned[pos] === '(') {
+        pos++;
+        const inner = parseExpr();
+        if (cleaned[pos] !== ')') throw new Error('Unmatched parenthesis');
+        pos++;
+        return inner;
+      }
+      const start = pos;
+      while (pos < cleaned.length && /[0-9.]/.test(cleaned[pos])) pos++;
+      if (start === pos) throw new Error('Expected number');
+      const num = Number(cleaned.slice(start, pos));
+      if (!Number.isFinite(num)) throw new Error('Invalid number');
+      return num;
+    }
+
+    try {
+      const result = parseExpr();
+      if (pos !== cleaned.length || !Number.isFinite(result)) return null;
+      return Number.isInteger(result) ? result : Number(result.toFixed(6));
+    } catch {
+      return null;
+    }
+  }
+
+  function formatInlineMarkdown(escapedLine) {
+    return escapedLine
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+
+  function renderMarkdown(markdownText) {
+    const blocks = [];
+    const fenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = fenceRegex.exec(markdownText)) !== null) {
+      if (match.index > lastIndex) {
+        blocks.push({ type: 'text', content: markdownText.slice(lastIndex, match.index) });
+      }
+      blocks.push({ type: 'code', lang: match[1] || 'kod', content: match[2].replace(/\n$/, '') });
+      lastIndex = fenceRegex.lastIndex;
+    }
+    if (lastIndex < markdownText.length) {
+      blocks.push({ type: 'text', content: markdownText.slice(lastIndex) });
+    }
+
+    return blocks
+      .map((block) => {
+        if (block.type === 'code') {
+          const safeCode = escapeHtml(block.content);
+          const safeLang = escapeHtml(block.lang);
+          return `
+            <div class="code-block">
+              <div class="code-header">
+                <span>${safeLang}</span>
+                <button type="button" class="copy-code-btn">Nusxa olish</button>
+              </div>
+              <pre><code>${safeCode}</code></pre>
+            </div>
+          `;
+        }
+
+        const lines = block.content.split('\n');
+        let html = '';
+        let inUl = false;
+        let inOl = false;
+
+        const closeLists = () => {
+          if (inUl) {
+            html += '</ul>';
+            inUl = false;
+          }
+          if (inOl) {
+            html += '</ol>';
+            inOl = false;
+          }
+        };
+
+        lines.forEach((rawLine) => {
+          const line = rawLine.trimEnd();
+          const escaped = escapeHtml(line);
+
+          if (/^###\s+/.test(line)) {
+            closeLists();
+            html += `<h3>${formatInlineMarkdown(escaped.replace(/^###\s+/, ''))}</h3>`;
+          } else if (/^##\s+/.test(line)) {
+            closeLists();
+            html += `<h2>${formatInlineMarkdown(escaped.replace(/^##\s+/, ''))}</h2>`;
+          } else if (/^#\s+/.test(line)) {
+            closeLists();
+            html += `<h1>${formatInlineMarkdown(escaped.replace(/^#\s+/, ''))}</h1>`;
+          } else if (/^[-*]\s+/.test(line.trim())) {
+            if (inOl) {
+              html += '</ol>';
+              inOl = false;
+            }
+            if (!inUl) {
+              html += '<ul>';
+              inUl = true;
+            }
+            html += `<li>${formatInlineMarkdown(escapeHtml(line.trim().replace(/^[-*]\s+/, '')))}</li>`;
+          } else if (/^\d+\.\s+/.test(line.trim())) {
+            if (inUl) {
+              html += '</ul>';
+              inUl = false;
+            }
+            if (!inOl) {
+              html += '<ol>';
+              inOl = true;
+            }
+            html += `<li>${formatInlineMarkdown(escapeHtml(line.trim().replace(/^\d+\.\s+/, '')))}</li>`;
+          } else if (!line.trim()) {
+            closeLists();
+          } else {
+            closeLists();
+            html += `<p>${formatInlineMarkdown(escaped)}</p>`;
+          }
+        });
+
+        closeLists();
+        return html;
+      })
+      .join('');
+  }
+
+  function loadStorage() {
+    try {
+      const savedChats = JSON.parse(localStorage.getItem(CHATS_KEY) || '[]');
+      if (Array.isArray(savedChats)) state.chats = savedChats;
+    } catch {
+      state.chats = [];
+    }
+
+    try {
+      const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      state.settings = { ...DEFAULT_SETTINGS, ...savedSettings };
+    } catch {
+      state.settings = { ...DEFAULT_SETTINGS };
+    }
+
+    if (state.chats.length > 0) {
+      state.activeChatId = state.chats[0].id;
+    }
+  }
+
+  function saveChats() {
+    localStorage.setItem(CHATS_KEY, JSON.stringify(state.chats.slice(0, 40)));
+  }
+
+  function saveSettings() {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  }
+
+  function getActiveChat() {
+    return state.chats.find((c) => c.id === state.activeChatId) || null;
+  }
+
+  function createNewChat() {
+    const id = 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    const chat = { id, title: 'Yangi suhbat', messages: [], createdAt: Date.now() };
+    state.chats.unshift(chat);
+    state.activeChatId = id;
+    saveChats();
+    renderChatList();
+    renderActiveChat();
+    closeMobileSidebar();
+    el.promptInput.focus();
+    return chat;
+  }
+
+  function deleteChat(chatId) {
+    state.chats = state.chats.filter((c) => c.id !== chatId);
+    if (state.activeChatId === chatId) {
+      state.activeChatId = state.chats[0]?.id || null;
+    }
+    saveChats();
+    renderChatList();
+    renderActiveChat();
+  }
+
+  function renderChatList() {
+    if (!state.chats.length) {
+      el.chatList.innerHTML =
+        '<div style="padding:10px 8px;font-size:12px;color:#7c93ba;">Hozircha suhbatlar yo‘q</div>';
+      return;
+    }
+
+    el.chatList.innerHTML = '';
+    state.chats.forEach((chat) => {
+      const row = document.createElement('div');
+      row.className = 'chat-item' + (chat.id === state.activeChatId ? ' active' : '');
+
+      const titleBtn = document.createElement('button');
+      titleBtn.type = 'button';
+      titleBtn.className = 'chat-item-title';
+      titleBtn.style.cssText = 'border:0;background:transparent;color:inherit;cursor:pointer;';
+      titleBtn.textContent = chat.title;
+      titleBtn.addEventListener('click', () => {
+        if (state.isGenerating) return;
+        state.activeChatId = chat.id;
+        renderChatList();
+        renderActiveChat();
+        closeMobileSidebar();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'chat-delete-btn';
+      delBtn.textContent = '✕';
+      delBtn.title = "Suhbatni o'chirish";
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.isGenerating) return;
+        deleteChat(chat.id);
+      });
+
+      row.appendChild(titleBtn);
+      row.appendChild(delBtn);
+      el.chatList.appendChild(row);
+    });
+  }
+
+  function createMessageNode(msg, index, isTyping = false) {
+    const row = document.createElement('div');
+    row.className = `msg-row ${msg.role}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'msg-avatar';
+    avatar.textContent = msg.role === 'user' ? 'SIZ' : 'S';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-bubble-wrap';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+
+    if (isTyping) {
+      bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    } else if (msg.role === 'user') {
+      bubble.innerHTML = escapeHtml(msg.content).replace(/\n/g, '<br>');
+    } else {
+      bubble.innerHTML = renderMarkdown(msg.content);
+    }
+
+    wrap.appendChild(bubble);
+
+    if (!isTyping && msg.role === 'assistant') {
+      const actions = document.createElement('div');
+      actions.className = 'msg-actions';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'msg-action-btn';
+      copyBtn.textContent = '📋 Nusxa olish';
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(msg.content);
+        showToast('Javob nusxalandi!');
+      });
+      actions.appendChild(copyBtn);
+
+      const activeChat = getActiveChat();
+      if (activeChat && index === activeChat.messages.length - 1) {
+        const regenBtn = document.createElement('button');
+        regenBtn.type = 'button';
+        regenBtn.className = 'msg-action-btn';
+        regenBtn.textContent = '↻ Qayta yaratish';
+        regenBtn.addEventListener('click', () => regenerateLastReply());
+        actions.appendChild(regenBtn);
+      }
+
+      wrap.appendChild(actions);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(wrap);
+    return row;
+  }
+
+  function renderActiveChat() {
+    const chat = getActiveChat();
+    if (!chat || !chat.messages.length) {
+      el.welcomeScreen.classList.remove('hidden');
+      el.messagesContainer.classList.add('hidden');
+      el.messagesContainer.innerHTML = '';
+      return;
+    }
+
+    el.welcomeScreen.classList.add('hidden');
+    el.messagesContainer.classList.remove('hidden');
+    el.messagesContainer.innerHTML = '';
+
+    chat.messages.forEach((msg, idx) => {
+      el.messagesContainer.appendChild(createMessageNode(msg, idx, false));
+    });
+
+    el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+  }
+
+  function updateEngineUI() {
+    const { provider, apiKey, model } = state.settings;
+    if (provider !== 'local' && apiKey.trim()) {
+      el.engineStatusPill.classList.add('api-active');
+      el.engineStatusText.textContent = `${provider.toUpperCase()} (${model || 'API'})`;
+      el.modelSelect.value = 'soxi-api';
+    } else {
+      el.engineStatusPill.classList.remove('api-active');
+      el.engineStatusText.textContent = 'Lokal Soxi AI (Tayyor)';
+      if (el.modelSelect.value === 'soxi-api') {
+        el.modelSelect.value = 'soxi-fast';
+      }
+    }
+  }
+
+  // Local built-in intelligent assistant fallback (works offline without API keys)
+  function generateLocalReply(prompt, mode) {
+    const q = prompt.trim();
+    const lower = q.toLowerCase();
+
+    // Check math expressions
+    const mathCandidate = q
+      .replace(/^(hisobla|nechchi|necha|calculate|solve|javobi)\s*[:=-]?\s*/i, '')
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/,/g, '.');
+    const mathVal = evaluateMathExpression(mathCandidate);
+    if (mathVal !== null) {
+      return `### Hisoblash natijasi\n\nIfoda: \`${mathCandidate}\`\n\n**Javob:** **${mathVal}**`;
+    }
+
+    // Greetings
+    if (/^(salom|assalomu|hi|hello|privet|привет|qaleysan|qalaysan)\b/i.test(lower)) {
+      return `Salom! Men **SOXI AI** — qizil va ko‘k uslubdagi shaxsiy yordamchingizman.\n\nSizga quyidagilarda yordam bera olaman:\n- **Dasturlash va kod yozish** (HTML, CSS, JavaScript, Python)\n- **Matematik hisob-kitoblar** (masalan: \`(145 * 12) + 840 / 4\`)\n- **Rejalar, matn va g‘oyalar** tuzish\n\n*Eslatma:* Hozir **Lokal rejim** ishlayapti. Haqiqiy OpenAI (ChatGPT) yoki Google Gemini modelini ulash uchun chap pastdagi **API va Sozlamalar** tugmasini bosing.`;
+    }
+
+    // HTML / CSS / Button / Website requests
+    if (/(html|css|tugma|button|sayt|web)/i.test(lower)) {
+      return `Mana **SOXI AI** uslubidagi qizil va ko‘k gradientli zamonaviy HTML/CSS tugma kodi:\n\n\`\`\`html\n<button class="soxi-btn">Boshlash →</button>\n\`\`\`\n\n\`\`\`css\n.soxi-btn {\n  padding: 14px 28px;\n  border: none;\n  border-radius: 14px;\n  color: #ffffff;\n  font-weight: 700;\n  font-size: 15px;\n  cursor: pointer;\n  background: linear-gradient(135deg, #ff2a4b, #2563eb);\n  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);\n  transition: transform 0.2s ease, filter 0.2s ease;\n}\n\n.soxi-btn:hover {\n  transform: translateY(-2px);\n  filter: brightness(1.1);\n}\n\`\`\`\n\nAgar sahifaning boshqa qismi kerak bo‘lsa, bemalol yozing!`;
+    }
+
+    // Python / JavaScript / Code mode
+    if (mode === 'soxi-code' || /(python|javascript|\bjs\b|kod|code|funksiya|function)/i.test(lower)) {
+      return `Mana toza va sodda **Python** va **JavaScript** namuna kodi:\n\n\`\`\`javascript\nfunction soxiSalom(ism) {\n  return \`Salom, \${ism}! Soxi AI sizga yordamga tayyor.\`;\n}\nconsole.log(soxiSalom("Do'stim"));\n\`\`\`\n\n\`\`\`python\ndef soxi_salom(ism: str) -> str:\n    return f"Salom, {ism}! Soxi AI sizga yordamga tayyor."\n\nprint(soxi_salom("Do'stim"))\n\`\`\`\n\nQaysi aniq vazifa uchun kod yozish kerakligini aytsangiz (masalan: *kalkulyator, Telegram bot, API*), yanada aniqroq yozib beraman.`;
+    }
+
+    // Startup / Business ideas
+    if (/(startap|g'oya|goya|biznes|reja)/i.test(lower)) {
+      return `### 5 ta istiqbolli startap g‘oyasi\n\n1. **Mahalliy xizmatlar agregatori** — taksi, kuryer va ustalarni bitta tezkor ilovada birlashtirish.\n2. **AI o‘quv repetitori** — o‘zbek tilida abituriyentlar uchun test va mavzu tushuntiruvchi platforma.\n3. **Do‘konlar uchun aqlli ombor** — kichik savdo nuqtalari uchun Telegram/veb orqali kirim-chiqim nazorati.\n4. **Avto-servis navbat tizimi** — moy almashtirish va ta’mirlashga oldindan onlayn yozilish.\n5. **Fermerlar bozori** — mahsulotni daladan to‘g‘ridan-to‘g‘ri shahar xaridorlariga yetkazish.\n\n**Tavsiya:** Avval 1 ta kichik muammoni tanlab, 2 haftada oddiy MVP (sinov sahifasi) chiqaring.`;
+    }
+
+    // Study / English plan
+    if (/(ingliz|english|o'rgan|reja|til)/i.test(lower)) {
+      return `### Ingliz tilini tez rivojlantirish uchun 7 kunlik reja\n\n- **1-kun:** 25 ta eng ko‘p ishlatiladigan fe’l va ularning oddiy gaplardagi ko‘rinishi.\n- **2-kun:** 15 daqiqa audio/podcast tinglash + eshitganingizni ovoz chiqarib qaytarish.\n- **3-kun:** Kundalik hayot haqida 10 ta qisqa gap yozish (Present Simple).\n- **4-kun:** Yangi 20 ta so‘zni kartochka (flashcard) usulida takrorlash.\n- **5-kun:** Qisqa video ko‘rib, subtitrsiz asosiy ma’noni tushunish mashqi.\n- **6-kun:** O‘tilgan so‘zlardan kichik dialog tuzish.\n- **7-kun:** Haftalik takrorlash va o‘z ovozingizni yozib tinglash.`;
+    }
+
+    // General smart structured response
+    return `Savolingiz qabul qilindi: **“${q.slice(0, 140)}${q.length > 140 ? '...' : ''}”**\n\nHozir **SOXI AI Lokal rejim**da ishlayapti, shuning uchun murakkab erkin savollarga to‘liq neyrotarmoq javobini olish uchun chap pastdagi **⚙ API va Sozlamalar** bo‘limida OpenAI yoki Google Gemini API kalitini ulashingiz mumkin.\n\nLokal rejimda esa hozirning o‘zida quyidagilarni sinab ko‘rishingiz mumkin:\n- Matematik hisoblash: \`(250 * 4) + 180 / 3\`\n- HTML/CSS yoki Python/JS kod namunalari\n- Startap g‘oyasi yoki o‘quv reja tuzish`;
+  }
+
+  async function callExternalApi(chatMessages, signal) {
+    const { provider, endpoint, model, apiKey, systemPrompt } = state.settings;
+    if (!apiKey.trim()) {
+      throw new Error('API kalit kiritilmagan. Sozlamalardan API kalitni kiriting.');
+    }
+
+    if (provider === 'openai') {
+      const targetUrl = (endpoint || DEFAULT_SETTINGS.endpoint).trim();
+      const messages = [
+        ...(systemPrompt ? [{ role: 'system', content: systemPrompt }] : []),
+        ...chatMessages.map((m) => ({ role: m.role, content: m.content }))
+      ];
+      const res = await fetch(targetUrl, {
+        method: 'POST',
+        signal,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey.trim()}`
+        },
+        body: JSON.stringify({
+          model: (model || 'gpt-4o-mini').trim(),
+          messages
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `API xatosi (${res.status})`);
+      }
+      return data.choices?.[0]?.message?.content || 'Javob bo‘sh keldi.';
+    }
+
+    if (provider === 'gemini') {
+      const modelName = (model || 'gemini-2.0-flash').trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        modelName
+      )}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
+      const contents = chatMessages.map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }]
+      }));
+
+      const payload = { contents };
+      if (systemPrompt.trim()) {
+        payload.systemInstruction = { parts: [{ text: systemPrompt.trim() }] };
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `Gemini xatosi (${res.status})`);
+      }
+      return data.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || 'Javob bo‘sh keldi.';
+    }
+
+    throw new Error('Noma’lum API provayderi.');
+  }
+
+  async function streamTextIntoBubble(bubbleEl, fullText) {
+    const words = fullText.split(/(\s+)/);
+    let current = '';
+    const stepSize = Math.max(1, Math.ceil(words.length / 45));
+
+    for (let i = 0; i < words.length; i += stepSize) {
+      if (state.streamCancelled) break;
+      current += words.slice(i, i + stepSize).join('');
+      bubbleEl.innerHTML = renderMarkdown(current);
+      el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+      await new Promise((r) => setTimeout(r, 24));
+    }
+
+    if (!state.streamCancelled) {
+      bubbleEl.innerHTML = renderMarkdown(fullText);
+      el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+    }
+    return current;
+  }
+
+  function setGeneratingUI(active) {
+    state.isGenerating = active;
+    el.sendBtn.classList.toggle('hidden', active);
+    el.stopBtn.classList.toggle('hidden', !active);
+    el.promptInput.disabled = active;
+  }
+
+  async function sendPrompt(rawPrompt) {
+    if (state.isGenerating) return;
+    const text = rawPrompt.trim();
+    if (!text && !state.attachment) return;
+
+    let fullPrompt = text;
+    if (state.attachment) {
+      fullPrompt = `${text ? text + '\n\n' : ''}Biriktirilgan fayl (${state.attachment.name}):\n\`\`\`\n${state.attachment.content.slice(0, 6000)}\n\`\`\``;
+    }
+
+    let chat = getActiveChat();
+    if (!chat) {
+      chat = createNewChat();
+    }
+
+    if (chat.messages.length === 0) {
+      chat.title = (text || state.attachment.name).slice(0, 42);
+    }
+
+    chat.messages.push({ role: 'user', content: fullPrompt });
+    clearAttachment();
+    el.promptInput.value = '';
+    el.promptInput.style.height = 'auto';
+    saveChats();
+    renderChatList();
+    renderActiveChat();
+
+    await generateAssistantReply(chat);
+  }
+
+  async function generateAssistantReply(chat) {
+    setGeneratingUI(true);
+    state.streamCancelled = false;
+    state.abortController = new AbortController();
+
+    const typingNode = createMessageNode({ role: 'assistant', content: '' }, chat.messages.length, true);
+    el.messagesContainer.appendChild(typingNode);
+    el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+
+    const bubbleEl = typingNode.querySelector('.msg-bubble');
+    let replyText = '';
+
+    try {
+      const useExternal =
+        (el.modelSelect.value === 'soxi-api' || state.settings.provider !== 'local') &&
+        state.settings.provider !== 'local' &&
+        state.settings.apiKey.trim();
+
+      if (useExternal) {
+        replyText = await callExternalApi(chat.messages, state.abortController.signal);
+      } else {
+        await new Promise((r) => setTimeout(r, 320));
+        if (state.streamCancelled) throw new Error('ABORTED');
+        const lastUserMsg = chat.messages[chat.messages.length - 1]?.content || '';
+        replyText = generateLocalReply(lastUserMsg, el.modelSelect.value);
+      }
+
+      const shown = await streamTextIntoBubble(bubbleEl, replyText);
+      const finalContent = state.streamCancelled ? shown || '*(Javob to‘xtatildi)*' : replyText;
+      chat.messages.push({ role: 'assistant', content: finalContent });
+    } catch (err) {
+      if (err.name === 'AbortError' || err.message === 'ABORTED') {
+        chat.messages.push({ role: 'assistant', content: '*(Javob foydalanuvchi tomonidan to‘xtatildi)*' });
+      } else {
+        chat.messages.push({
+          role: 'assistant',
+          content: `**Xatolik yuz berdi:** ${err.message}\n\nAPI kalit va endpointni **API va Sozlamalar**dan tekshiring.`
+        });
+      }
+    } finally {
+      setGeneratingUI(false);
+      state.abortController = null;
+      saveChats();
+      renderActiveChat();
+      el.promptInput.focus();
+    }
+  }
+
+  async function regenerateLastReply() {
+    if (state.isGenerating) return;
+    const chat = getActiveChat();
+    if (!chat || chat.messages.length < 2) return;
+    if (chat.messages[chat.messages.length - 1].role === 'assistant') {
+      chat.messages.pop();
+      renderActiveChat();
+      await generateAssistantReply(chat);
+    }
+  }
+
+  function clearAttachment() {
+    state.attachment = null;
+    el.fileInput.value = '';
+    el.attachedFilePill.classList.add('hidden');
+  }
+
+  function closeMobileSidebar() {
+    el.sidebar.classList.remove('open');
+    el.sidebarBackdrop.classList.add('hidden');
+  }
+
+  function openSettingsModal() {
+    el.apiProviderSelect.value = state.settings.provider;
+    el.apiEndpointInput.value = state.settings.endpoint;
+    el.apiModelInput.value = state.settings.model;
+    el.apiKeyInput.value = state.settings.apiKey;
+    el.systemPromptInput.value = state.settings.systemPrompt;
+    el.externalApiFields.classList.toggle('hidden', state.settings.provider === 'local');
+    el.settingsModal.classList.remove('hidden');
+  }
+
+  function setupVoiceInput() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      el.voiceBtn.addEventListener('click', () => {
+        showToast('Bu brauzerda ovozli yozish qo‘llab-quvvatlanmaydi.');
+      });
+      return;
+    }
+
+    const rec = new SpeechRec();
+    rec.lang = 'uz-UZ';
+    rec.interimResults = false;
+    state.recognition = rec;
+
+    rec.onresult = (e) => {
+      const transcript = e.results[0]?.[0]?.transcript || '';
+      if (transcript) {
+        el.promptInput.value = (el.promptInput.value ? el.promptInput.value + ' ' : '') + transcript;
+        el.promptInput.dispatchEvent(new Event('input'));
+      }
+    };
+
+    rec.onend = () => el.voiceBtn.classList.remove('listening');
+    rec.onerror = () => {
+      el.voiceBtn.classList.remove('listening');
+      showToast('Ovozni tanishda xatolik yuz berdi.');
+    };
+
+    el.voiceBtn.addEventListener('click', () => {
+      if (el.voiceBtn.classList.contains('listening')) {
+        rec.stop();
+      } else {
+        el.voiceBtn.classList.add('listening');
+        rec.start();
+      }
+    });
+  }
+
+  function bindEvents() {
+    el.openSidebarBtn.addEventListener('click', () => {
+      el.sidebar.classList.add('open');
+      el.sidebarBackdrop.classList.remove('hidden');
+    });
+    el.closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+    el.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    el.newChatBtn.addEventListener('click', () => {
+      if (state.isGenerating) return;
+      createNewChat();
+    });
+
+    el.starterPrompts.addEventListener('click', (e) => {
+      const card = e.target.closest('.prompt-card');
+      if (!card) return;
+      sendPrompt(card.dataset.prompt || '');
+    });
+
+    el.promptInput.addEventListener('input', () => {
+      el.promptInput.style.height = 'auto';
+      el.promptInput.style.height = Math.min(el.promptInput.scrollHeight, 180) + 'px';
+    });
+
+    el.promptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendPrompt(el.promptInput.value);
+      }
+    });
+
+    el.composerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendPrompt(el.promptInput.value);
+    });
+
+    el.stopBtn.addEventListener('click', () => {
+      state.streamCancelled = true;
+      state.abortController?.abort();
+    });
+
+    el.fileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.attachment = { name: file.name, content: String(reader.result || '') };
+        el.attachedFileName.textContent = `📎 ${file.name}`;
+        el.attachedFilePill.classList.remove('hidden');
+      };
+      reader.readAsText(file);
+    });
+
+    el.removeAttachmentBtn.addEventListener('click', clearAttachment);
+
+    // Delegate copy-code clicks
+    el.messagesContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-code-btn');
+      if (!btn) return;
+      const codeEl = btn.closest('.code-block')?.querySelector('code');
+      if (codeEl) {
+        navigator.clipboard?.writeText(codeEl.textContent || '');
+        btn.textContent = 'Nusxalandi ✓';
+        setTimeout(() => (btn.textContent = 'Nusxa olish'), 1600);
+      }
+    });
+
+    el.exportChatBtn.addEventListener('click', () => {
+      const chat = getActiveChat();
+      if (!chat || !chat.messages.length) {
+        showToast('Eksport qilish uchun suhbat bo‘sh.');
+        return;
+      }
+      const md = chat.messages
+        .map((m) => `### ${m.role === 'user' ? 'Siz' : 'SOXI AI'}\n\n${m.content}\n`)
+        .join('\n---\n\n');
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `soxi-ai-${chat.id}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Suhbat Markdown fayl sifatida yuklandi!');
+    });
+
+    el.clearAllBtn.addEventListener('click', () => {
+      if (state.isGenerating) return;
+      state.chats = [];
+      state.activeChatId = null;
+      saveChats();
+      renderChatList();
+      renderActiveChat();
+      showToast('Barcha suhbatlar tozalandi.');
+    });
+
+    el.modelSelect.addEventListener('change', () => {
+      if (el.modelSelect.value === 'soxi-api' && (state.settings.provider === 'local' || !state.settings.apiKey.trim())) {
+        openSettingsModal();
+      }
+    });
+
+    el.openSettingsBtn.addEventListener('click', openSettingsModal);
+    el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.add('hidden'));
+    el.settingsModal.addEventListener('click', (e) => {
+      if (e.target === el.settingsModal) el.settingsModal.classList.add('hidden');
+    });
+
+    el.apiProviderSelect.addEventListener('change', () => {
+      const p = el.apiProviderSelect.value;
+      el.externalApiFields.classList.toggle('hidden', p === 'local');
+      if (p === 'gemini' && (!el.apiModelInput.value || el.apiModelInput.value.startsWith('gpt'))) {
+        el.apiModelInput.value = 'gemini-2.0-flash';
+      } else if (p === 'openai' && (!el.apiModelInput.value || el.apiModelInput.value.startsWith('gemini'))) {
+        el.apiModelInput.value = 'gpt-4o-mini';
+      }
+    });
+
+    el.saveSettingsBtn.addEventListener('click', () => {
+      state.settings = {
+        provider: el.apiProviderSelect.value,
+        endpoint: el.apiEndpointInput.value.trim() || DEFAULT_SETTINGS.endpoint,
+        model: el.apiModelInput.value.trim() || 'gpt-4o-mini',
+        apiKey: el.apiKeyInput.value.trim(),
+        systemPrompt: el.systemPromptInput.value.trim() || DEFAULT_SETTINGS.systemPrompt
+      };
+      saveSettings();
+      updateEngineUI();
+      el.settingsModal.classList.add('hidden');
+      showToast('Sozlamalar saqlandi!');
+    });
+
+    el.resetSettingsBtn.addEventListener('click', () => {
+      state.settings = { ...DEFAULT_SETTINGS };
+      saveSettings();
+      openSettingsModal();
+      updateEngineUI();
+      showToast('Standart sozlamalar tiklandi.');
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.dataset.tab;
+        if (!tabName) return;
+        
+        // O'chirish active classni barcha tab buttonlardan
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active', 'hidden'));
+        document.querySelectorAll('.tab-content').forEach((c) => c.classList.add('hidden'));
+        
+        // Qo'shish active classni clicklangan buttonga va uning tab contentiga
+        btn.classList.add('active');
+        const activeTab = document.querySelector(`[data-content="${tabName}"]`);
+        if (activeTab) {
+          activeTab.classList.remove('hidden');
+          activeTab.classList.add('active');
+        }
+      });
+    });
+
+    setupVoiceInput();
+  }
+
+  loadStorage();
+  bindEvents();
+  updateEngineUI();
+  renderChatList();
+  renderActiveChat();
+})();
+
+// SOXI AI qo‘shimcha funksiyalari: chizish, nota, 3D va Alisa uslubidagi lokal chat.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('drawCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d'); let drawing = false;
+    const resize = () => { const r=canvas.getBoundingClientRect(), d=window.devicePixelRatio||1; const old=document.createElement('canvas'); old.width=canvas.width; old.height=canvas.height; old.getContext('2d').drawImage(canvas,0,0); canvas.width=r.width*d; canvas.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); if(old.width)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height); };
+    resize(); window.addEventListener('resize',resize);
+    const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+    canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y)});
+    canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.strokeStyle=$('drawColor').value;ctx.lineWidth=$('drawSize').value;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineTo(x,y);ctx.stroke()});
+    canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+    $('clearDrawBtn')?.addEventListener('click',()=>ctx.clearRect(0,0,canvas.width,canvas.height));
+    $('downloadDrawBtn')?.addEventListener('click',()=>{const a=document.createElement('a');a.download='soxi-rasm.png';a.href=canvas.toDataURL('image/png');a.click()});
+  }
+  let audioCtx;
+  $('playNoteBtn')?.addEventListener('click',()=>{const names={Do:261.63,Re:293.66,Mi:329.63,Fa:349.23,Sol:392,La:440,Si:493.88};const note=$('noteSelect').value,oct=Number($('octaveSelect').value),dur=Number($('durationSelect').value);audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=names[note]*Math.pow(2,oct-3);osc.connect(gain);gain.connect(audioCtx.destination);gain.gain.setValueAtTime(.001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.25,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur/1000);osc.start();osc.stop(audioCtx.currentTime+dur/1000+.03);const v=$('musicVisualizer');v.innerHTML='';for(let i=0;i<28;i++){const b=document.createElement('i');b.style.height=(12+Math.random()*75)+'px';v.appendChild(b)}});
+  let renderer,scene,camera,cube,rotating=true;
+  const mount=$('threeD');
+  if(mount && window.THREE){scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.z=4;renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));mount.appendChild(renderer.domElement);cube=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshStandardMaterial({color:0x3478f6,metalness:.55,roughness:.22,wireframe:false}));scene.add(cube);scene.add(new THREE.AmbientLight(0xffffff,.7));const light=new THREE.PointLight(0xff2a4b,2);light.position.set(2,3,4);scene.add(light);const fit=()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};fit();window.addEventListener('resize',fit);const animate=()=>{requestAnimationFrame(animate);if(rotating){cube.rotation.x+=.006;cube.rotation.y+=.009}renderer.render(scene,camera)};animate();$('rotateBtn')?.addEventListener('click',()=>rotating=!rotating);$('zoomInBtn')?.addEventListener('click',()=>camera.position.z=Math.max(2,camera.position.z-.35));$('zoomOutBtn')?.addEventListener('click',()=>camera.position.z=Math.min(8,camera.position.z+.35));}
+  const alisaSend=()=>{const input=$('alisaPrompt'),list=$('alisaMessages');const value=input?.value.trim();if(!value)return;const me=document.createElement('div');me.className='alisa-bubble me';me.textContent=value;list.appendChild(me);input.value='';const reply=document.createElement('div');reply.className='alisa-bubble';reply.textContent='Salom! Men Alisa uslubidagi SOXI yordamchisiman. Sizga qanday yordam bera olaman?';list.appendChild(reply);list.scrollTop=list.scrollHeight};
+  $('alisaSendBtn')?.addEventListener('click',alisaSend);$('alisaPrompt')?.addEventListener('keydown',e=>{if(e.key==='Enter')alisaSend()});
+})();
+</script>
+</body>
+</html>
